@@ -9,14 +9,19 @@ from scapy.all import sniff, wrpcap, TCP, UDP, IP, Raw
 
 from estilos import *
 
-if os.name != 'nt' and os.geteuid() != 0:
-    print("=" * 60)
-    print("❌ ERROR DE PERMISOS DETECTADO ❌")
-    print("El Sniffer requiere permisos de superusuario (root).")
-    print("Por favor, ejecuta el script usando el comando:")
-    print("sudo python3 /home/shiro04/Ciberseguridad1/Aplicacion_AE/sniffer_red.py")
-    print("=" * 60)
-    sys.exit(1)
+# Verificar permisos de root solo en sistemas Unix/Linux
+if os.name != 'nt':
+    try:
+        if os.geteuid() != 0:
+            print("=" * 60)
+            print("❌ ERROR DE PERMISOS DETECTADO ❌")
+            print("El Sniffer requiere permisos de superusuario (root).")
+            print("Por favor, ejecuta el script usando el comando:")
+            print("sudo python3 index.py")
+            print("=" * 60)
+            sys.exit(1)
+    except AttributeError:
+        pass
 
 class SnifferApp:
     def __init__(self, root):
